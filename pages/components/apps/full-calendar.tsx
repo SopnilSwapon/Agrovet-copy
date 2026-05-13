@@ -81,10 +81,12 @@ const Fullcalendar = () => {
   const [state] = useState(initialstate1);
 
   useEffect(() => {
-    const draggableEl: any = document.getElementById("external-events");
+    const draggableEl = document.getElementById("external-events");
+    if (!draggableEl) return;
+
     new Draggable(draggableEl, {
       itemSelector: ".fc-event",
-      eventData: function (eventEl) {
+      eventData: function (eventEl: HTMLElement) {
         const title = eventEl.getAttribute("title");
         const id = eventEl.getAttribute("data");
         const classValue = eventEl.getAttribute("class");
